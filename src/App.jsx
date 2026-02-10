@@ -5,14 +5,12 @@ import { supabase } from "./supabaseClient";
 // Pages
 import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
-import AddPenaltyPage from "./pages/AddPenaltyPage";
-import PenaltyListPage from "./pages/PenaltyListPage";
-import AssignPenaltyPage from "./pages/AssignPenaltyPage";
 import AddUserPage from "./pages/AddUserPage";
 import PenaltyPage from "./pages/PenaltyPage";
+import DashboardLayout from "./layout/dashboardLayout";
+import AssignPenaltyPage from "./pages/AssignPenaltyPage";
 
 // Layout
-import DashboardLayout from "./layout/DashboardLayout";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -43,8 +41,6 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/dashboard" />} />
           <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/add-penalty" element={<AddPenaltyPage />} />
-          <Route path="/penalty-list" element={<PenaltyListPage />} />
           <Route path="/assign-penalty" element={<AssignPenaltyPage />} />
           <Route path="/add-user" element={<AddUserPage />} />
           <Route path="/penalties" element={<PenaltyPage />} />
