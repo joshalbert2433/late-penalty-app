@@ -11,9 +11,9 @@ export default function Sidebar({ isOpen }) {
 
   return (
     <aside
-      className={`fixed md:static top-0 left-0 h-full bg-white/85 backdrop-blur-xl border-r border-slate-200/70 p-6 flex flex-col transition-all duration-300 shadow-[0_20px_60px_rgba(15,23,42,0.12)] ${
-        isOpen ? "w-64" : "w-0 overflow-hidden"
-      }`}
+      className={`fixed md:static top-0 left-0 z-50 h-full w-64 bg-white/85 backdrop-blur-xl border-r border-slate-200/70 p-4 sm:p-6 flex flex-col transition-transform duration-300 shadow-[0_20px_60px_rgba(15,23,42,0.12)] ${
+        isOpen ? "translate-x-0" : "-translate-x-full"
+      } md:translate-x-0`}
     >
       <div className="hidden md:block mb-10">
         <p className="text-[10px] uppercase tracking-[0.4em] text-slate-400">Late App</p>
@@ -22,7 +22,7 @@ export default function Sidebar({ isOpen }) {
         </h2>
       </div>
 
-      <nav className="flex-1 flex flex-col space-y-3">
+      <nav className="flex-1 flex flex-col space-y-2 sm:space-y-3">
         {navItems.map((item) => (
           <NavLink
             key={item.label}

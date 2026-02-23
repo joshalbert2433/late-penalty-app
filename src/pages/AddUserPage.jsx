@@ -49,7 +49,7 @@ export default function AddUserPage() {
 
         <button
           onClick={handleAddUser}
-          className="btn-3d px-4 py-2.5 rounded-lg text-white font-bold"
+          className="btn-3d px-4 py-2.5 rounded-lg text-white font-bold w-full sm:w-auto"
         >
           Add User
         </button>

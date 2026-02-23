@@ -55,7 +55,7 @@ export default function PenaltyPage() {
         </div>
 
         <div className="relative surface-panel p-5 flex flex-col gap-4">
-          <div className="flex flex-col gap-4 md:flex-row">
+          <div className="flex flex-col gap-4 lg:flex-row">
             <input
               type="text"
               placeholder="Type of Late"
@@ -66,13 +66,13 @@ export default function PenaltyPage() {
             <input
               type="number"
               placeholder="Amount"
-              className="input-field md:w-64"
+              className="input-field lg:w-64"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
             />
             <button
               onClick={handleAddPenalty}
-              className="btn-3d px-4 py-2.5 rounded-lg text-white font-bold"
+              className="btn-3d px-4 py-2.5 rounded-lg text-white font-bold w-full sm:w-auto"
             >
               Add
             </button>
