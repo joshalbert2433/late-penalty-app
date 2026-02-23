@@ -63,12 +63,36 @@ export async function fetchUserPenalties() {
       user:user_id (id, name),
       penalty:penalty_id (id, type, amount),
       incident_date,
-      assigned_at
+      assigned_at,
+      paid,
+      paid_at
     `)
     .order("assigned_at", { ascending: false });
 
   if (error) console.error("fetchUserPenalties error:", error);
   return data || [];
+}
+
+/**
+ * Update paid status for an assigned penalty
+ * @param {number} id - user_penalties.id
+ * @param {boolean} paid
+ */
+export async function updateUserPenaltyPaid(id, paid) {
+  const updateObj = {
+    paid,
+    paid_at: paid ? dayjs().toISOString() : null,
+  };
+
+  const { data, error } = await supabase
+    .from("user_penalties")
+    .update(updateObj)
+    .eq("id", id)
+    .select()
+    .single();
+
+  if (error) console.error("updateUserPenaltyPaid error:", error);
+  return data;
 }
 
 

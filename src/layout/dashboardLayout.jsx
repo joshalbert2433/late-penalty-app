@@ -21,7 +21,7 @@ export default function DashboardLayout({ children }) {
         }`}
       >
         {/* Header */}
-        <header className="flex justify-between items-center bg-card p-4 border-b border-border shadow-sm">
+        <header className="flex justify-between items-center bg-white/80 backdrop-blur-lg p-4 border-b border-slate-200/70 shadow-[0_10px_30px_rgba(15,23,42,0.08)]">
           
           {/* Mobile toggle */}
           <button
@@ -32,21 +32,22 @@ export default function DashboardLayout({ children }) {
           </button>
 
           {/* Title */}
-          <h1 className="text-2xl font-bold text-primary">
-            Dashboard
-          </h1>
+          <div className="flex flex-col">
+            <span className="text-[10px] uppercase tracking-[0.35em] text-slate-400">Workspace</span>
+            <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
+          </div>
 
           {/* Logout */}
           <button
             onClick={handleLogout}
-            className="bg-primary text-white px-4 py-2 rounded-lg hover:opacity-90 transition"
+            className="btn-3d text-white px-4 py-2 rounded-lg font-bold"
           >
             Logout
           </button>
         </header>
 
         {/* Page content */}
-        <main className="flex-1 overflow-auto p-6 bg-bg">
+        <main className="flex-1 overflow-auto p-6 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.08),_rgba(15,23,42,0)_40%)] bg-bg">
           {children}
         </main>
       </div>

@@ -20,14 +20,21 @@ export default function AddUserPage() {
   };
 
   return (
-    <div className="bg-card p-6 rounded-2xl shadow-md border border-border max-w-md">
-      <h2 className="text-2xl font-bold mb-4">Add New User</h2>
+    <div className="relative overflow-hidden surface-card p-6 max-w-md">
+      <div className="pointer-events-none absolute -top-20 -right-24 h-56 w-56 rounded-full bg-cyan-400/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-blue-600/15 blur-3xl" />
 
-      <div className="flex flex-col gap-4">
+      <div className="relative flex flex-col gap-2 mb-6">
+        <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Users</p>
+        <h2 className="text-2xl font-bold text-slate-900">Add New User</h2>
+        <p className="text-sm text-slate-500">Create a profile to track penalties.</p>
+      </div>
+
+      <div className="relative flex flex-col gap-4">
         <input
           type="text"
           placeholder="Full Name"
-          className="p-2 border border-border rounded-lg"
+          className="input-field"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
@@ -35,14 +42,14 @@ export default function AddUserPage() {
         <input
           type="email"
           placeholder="Email (optional)"
-          className="p-2 border border-border rounded-lg"
+          className="input-field"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
         <button
           onClick={handleAddUser}
-          className="bg-primary px-4 py-2 rounded-lg text-card font-bold hover:opacity-90"
+          className="btn-3d px-4 py-2.5 rounded-lg text-white font-bold"
         >
           Add User
         </button>

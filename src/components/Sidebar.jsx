@@ -11,13 +11,16 @@ export default function Sidebar({ isOpen }) {
 
   return (
     <aside
-      className={`fixed md:static top-0 left-0 h-full bg-card border-r border-border p-6 flex flex-col transition-all duration-300 ${
+      className={`fixed md:static top-0 left-0 h-full bg-white/85 backdrop-blur-xl border-r border-slate-200/70 p-6 flex flex-col transition-all duration-300 shadow-[0_20px_60px_rgba(15,23,42,0.12)] ${
         isOpen ? "w-64" : "w-0 overflow-hidden"
       }`}
     >
-      <h2 className="text-primary text-2xl font-bold mb-10 hidden md:block">
-        LatePenaltyApp
-      </h2>
+      <div className="hidden md:block mb-10">
+        <p className="text-[10px] uppercase tracking-[0.4em] text-slate-400">Late App</p>
+        <h2 className="text-slate-900 text-2xl font-bold mt-2">
+          Penalty Suite
+        </h2>
+      </div>
 
       <nav className="flex-1 flex flex-col space-y-3">
         {navItems.map((item) => (
@@ -25,10 +28,10 @@ export default function Sidebar({ isOpen }) {
             key={item.label}
             to={item.path}
             className={({ isActive }) =>
-              `flex items-center gap-3 p-3 rounded-xl cursor-pointer text-text transition-all duration-200 ${
+              `flex items-center gap-3 p-3 rounded-2xl cursor-pointer text-slate-700 transition-all duration-200 border border-transparent ${
                 isActive
-                  ? "bg-primary text-card"
-                  : "hover:bg-primary hover:text-card"
+                  ? "bg-primary text-white shadow-[0_10px_20px_rgba(15,23,42,0.2)]"
+                  : "hover:bg-slate-100 hover:border-slate-200"
               }`
             }
           >

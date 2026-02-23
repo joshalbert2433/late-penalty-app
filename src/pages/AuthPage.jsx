@@ -26,38 +26,49 @@ export default function AuthPage({ onLogin }) {
   };
 
   return (
-    <div className="relative h-screen w-screen flex items-center justify-center">
-      {/* Background Image with overlay */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1591696331116-8f13c178f63e?auto=format&fit=crop&w=1470&q=80')" }}
-      />
-      <div className="absolute inset-0 bg-black/40"></div>
+    <div className="relative min-h-screen w-screen flex items-center justify-center overflow-hidden bg-slate-950">
+      {/* Ambient background */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_#1f2937_0,_#0b1020_45%,_#070a14_75%)]" />
+      <div className="absolute -top-32 -left-32 h-80 w-80 rounded-full bg-cyan-400/30 blur-3xl" />
+      <div className="absolute -bottom-36 -right-40 h-96 w-96 rounded-full bg-blue-600/30 blur-3xl" />
+      <div className="absolute inset-0 bg-[linear-gradient(115deg,_rgba(255,255,255,0.05)_0,_rgba(255,255,255,0.02)_30%,_rgba(0,0,0,0)_60%)]" />
 
       {/* Login Form */}
-      <div className="relative z-10 bg-white/90 backdrop-blur-sm p-10 rounded-3xl shadow-xl w-full max-w-md flex flex-col gap-6">
-        <h2 className="text-3xl font-bold text-center text-gray-900 mb-4">Login</h2>
+      <div className="relative z-10 w-full max-w-md px-6">
+        <div className="bg-white/95 backdrop-blur-lg p-8 sm:p-10 rounded-3xl shadow-[0_25px_60px_rgba(15,23,42,0.35)] border border-white/60 flex flex-col gap-6">
+          <div className="text-center">
+            <p className="text-xs uppercase tracking-[0.35em] text-slate-500">Late App</p>
+            <h2 className="text-3xl font-bold text-slate-900 mt-2">Welcome back</h2>
+            <p className="text-sm text-slate-500 mt-1">Sign in to manage schedules and penalties.</p>
+          </div>
         <input
           type="email"
           placeholder="Email"
-          className="p-3 border border-gray-300 rounded-xl w-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="p-3 border border-slate-200 rounded-xl w-full bg-white/80 focus:outline-none focus:ring-2 focus:ring-blue-400/60 focus:border-blue-300"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
         <input
           type="password"
           placeholder="Password"
-          className="p-3 border border-gray-300 rounded-xl w-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="p-3 border border-slate-200 rounded-xl w-full bg-white/80 focus:outline-none focus:ring-2 focus:ring-blue-400/60 focus:border-blue-300"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
         <button
           onClick={handleLogin}
           disabled={loading}
-          className="bg-primary text-white px-6 py-3 rounded-xl font-bold hover:opacity-90 w-full transition"
+          className="btn-3d w-full text-white px-6 py-3 rounded-xl font-bold transition disabled:opacity-70 disabled:cursor-not-allowed"
         >
-          {loading ? "Logging in..." : "Login"}
+          <span className="inline-flex items-center justify-center gap-3">
+            {loading && <span className="loader" aria-hidden="true" />}
+            {loading ? "Logging in..." : "Login"}
+          </span>
         </button>
+          <p className="text-xs text-slate-500 text-center">
+            Protected access for authorized team members only.
+          </p>
+        </div>
       </div>
 
       {/* Toast container */}
